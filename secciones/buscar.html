@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buscá tutores universitarios verificados por materia, horario y precio en TutorRed." />
+  <title>Buscar Tutor — TutorRed</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar navbar-tutorred navbar-expand-lg fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand-tutorred" href="../index.html">Tutor<span class="brand-accent">Red</span></a>
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="buscar.html">Buscar Tutor</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html#ayuda">Ayuda</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a href="registro.html" class="btn-navy-outline text-decoration-none px-3 py-2" style="border:2px solid var(--navy); border-radius:8px; color:var(--navy); font-weight:600; min-height:44px; display:inline-flex; align-items:center;">Iniciar sesión</a>
+            <a href="registro.html" class="btn-navy text-decoration-none">Registrarse</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top: 76px;">
+
+    <!-- BARRA DE BÚSQUEDA CONTEXTUAL -->
+    <section class="py-3 border-bottom" style="background: var(--navy-light);" aria-label="Búsqueda de tutores">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a href="../index.html" class="text-muted text-decoration-none" style="font-size:.875rem;">
+            <i class="bi bi-chevron-left"></i> Inicio
+          </a>
+          <span class="text-muted" style="font-size:.875rem;">/</span>
+          <span class="fw-semibold text-navy" style="font-size:.875rem;">Buscar tutores</span>
+          <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+            <div class="position-relative">
+              <input type="text" id="searchInput" class="form-control" style="min-width:240px;"
+                     placeholder="Materia, ej: Algoritmos..."
+                     aria-label="Buscar materia" autocomplete="off" />
+              <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+            <a href="buscar.html" class="btn-navy text-decoration-none" style="padding:.5rem 1rem;">
+              <i class="bi bi-search"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO URGENTE BANNER (hidden by default) -->
+    <div id="urgentBanner" class="urgency-bar d-none d-flex align-items-center gap-2 justify-content-center py-2" role="alert" style="display:none!important;">
+      <i class="bi bi-clock-fill"></i>
+      <strong>Modo Urgente activo:</strong> mostrando solo tutores disponibles en las próximas 2 horas.
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL: FILTROS + RESULTADOS -->
+    <section class="py-4" aria-labelledby="resultadosTitle">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- PANEL DE FILTROS -->
+          <div class="col-lg-3">
+            <aside class="filter-panel" aria-label="Filtros de búsqueda">
+              <h2 class="fs-6 fw-bold text-navy mb-3"><i class="bi bi-funnel me-2"></i>Filtros</h2>
+
+              <div class="filter-section-title">Precio ($/hora)</div>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <input type="number" class="form-control form-control-sm" placeholder="Mín" min="0" aria-label="Precio mínimo" />
+                <span class="text-muted">—</span>
+                <input type="number" class="form-control form-control-sm" placeholder="Máx" min="0" aria-label="Precio máximo" />
+              </div>
+
+              <div class="filter-section-title">Horario disponible</div>
+              <div class="mb-3">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="fManana" />
+                  <label class="form-check-label" for="fManana">Mañana (8–13 hs)</label>
+                </div>
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="fTarde" />
+                  <label class="form-check-label" for="fTarde">Tarde (13–19 hs)</label>
+                </div>
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="fNoche" checked />
+                  <label class="form-check-label" for="fNoche">Noche (19–24 hs)</label>
+                </div>
+              </div>
+
+              <div class="filter-section-title">Calificación mínima</div>
+              <div class="mb-3">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="radio" name="rating" id="r5" />
+                  <label class="form-check-label" for="r5"><span class="stars">★★★★★</span> 5.0</label>
+                </div>
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="radio" name="rating" id="r4" checked />
+                  <label class="form-check-label" for="r4"><span class="stars">★★★★</span>★ 4.0+</label>
+                </div>
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="radio" name="rating" id="r3" />
+                  <label class="form-check-label" for="r3"><span class="stars">★★★</span>☆☆ 3.0+</label>
+                </div>
+              </div>
+
+              <div class="filter-section-title">Modalidad</div>
+              <div class="mb-3">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="mOnline" checked />
+                  <label class="form-check-label" for="mOnline">Online</label>
+                </div>
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="mPresencial" />
+                  <label class="form-check-label" for="mPresencial">Presencial</label>
+                </div>
+              </div>
+
+              <div class="filter-section-title">Opciones especiales</div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="modoUrgente" />
+                <label class="form-check-label fw-semibold text-danger" for="modoUrgente">
+                  <i class="bi bi-clock me-1"></i>Modo Urgente
+                </label>
+              </div>
+
+              <button id="applyFilters" class="btn-navy w-100">Aplicar filtros</button>
+            </aside>
+          </div>
+
+          <!-- RESULTADOS -->
+          <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <h1 class="fs-5 fw-bold text-navy mb-0" id="resultadosTitle">
+                <span id="resultCount">12</span> tutores encontrados
+              </h1>
+              <div class="d-flex align-items-center gap-2">
+                <label for="sortSelect" class="text-muted" style="font-size:.875rem; white-space:nowrap;">Ordenar por:</label>
+                <select id="sortSelect" class="form-select form-select-sm" style="width:auto;" aria-label="Ordenar resultados">
+                  <option value="rating">Mejor calificación</option>
+                  <option value="price-asc">Menor precio</option>
+                  <option value="price-desc">Mayor precio</option>
+                  <option value="avail">Disponibilidad próxima</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Resultado 1 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Lucía Ramírez">
+              <div class="result-card-avatar avatar-navy" aria-hidden="true">LR</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Lucía Ramírez</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. en Sistemas · UADE · 3° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Algoritmos y Estructuras de Datos · Programación II</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★★</span> <strong>4.9</strong> <span class="text-muted" style="font-size:.8rem;">(23 reseñas)</span></span>
+                  <strong class="text-navy">$800/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible hoy 20:00 hs</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Resultado 2 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Mateo García">
+              <div class="result-card-avatar avatar-purple" aria-hidden="true">MG</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Mateo García</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. en Sistemas · UADE · 4° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificado</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Cálculo II · Álgebra Lineal · Análisis Matemático</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★★</span> <strong>4.7</strong> <span class="text-muted" style="font-size:.8rem;">(18 reseñas)</span></span>
+                  <strong class="text-navy">$600/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible mañana 20:00 hs</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Resultado 3 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Sofía Torres">
+              <div class="result-card-avatar avatar-teal" aria-hidden="true">ST</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Sofía Torres</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. Civil · UADE · 3° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Física I · Física II · Química General</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★★</span> <strong>4.8</strong> <span class="text-muted" style="font-size:.8rem;">(31 reseñas)</span></span>
+                  <strong class="text-navy">$700/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible hoy 21:00 hs</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Resultado 4 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Diego Martínez">
+              <div class="result-card-avatar avatar-brown" aria-hidden="true">DM</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Diego Martínez</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. en Sistemas · UADE · 4° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificado</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Base de Datos · SQL · Redes de Computadoras</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★☆</span> <strong>4.6</strong> <span class="text-muted" style="font-size:.8rem;">(14 reseñas)</span></span>
+                  <strong class="text-navy">$650/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-calendar me-1"></i>Sábado todo el día</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Resultado 5 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Valentina López">
+              <div class="result-card-avatar avatar-blue" aria-hidden="true">VL</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Valentina López</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. Industrial · UADE · 3° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Estadística · Probabilidad y Estadística</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★★</span> <strong>4.9</strong> <span class="text-muted" style="font-size:.8rem;">(27 reseñas)</span></span>
+                  <strong class="text-navy">$750/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible hoy 22:00 hs</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Resultado 6 -->
+            <a href="perfil-tutor.html" class="result-card d-flex" aria-label="Ver perfil de Carlos Ruiz">
+              <div class="result-card-avatar avatar-dark" aria-hidden="true">CR</div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-1 mb-1">
+                  <div>
+                    <h3 class="fs-6 fw-bold text-navy mb-0">Carlos Ruiz</h3>
+                    <span class="text-muted" style="font-size:.8rem;">Ing. en Sistemas · UADE · 4° año</span>
+                  </div>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificado</span>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>POO · Ingeniería de Software · Arquitectura</p>
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                  <span><span class="stars">★★★★☆</span> <strong>4.5</strong> <span class="text-muted" style="font-size:.8rem;">(11 reseñas)</span></span>
+                  <strong class="text-navy">$550/h</strong>
+                  <span class="text-muted" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible mañana 19:00 hs</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Cargar más -->
+            <div class="text-center mt-3">
+              <button class="btn-navy-outline" style="background:transparent;" onclick="this.textContent='Cargando...'; setTimeout(()=>this.textContent='Cargar más resultados', 1200);">
+                Cargar más resultados
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pt-4 pb-3 mt-4" role="contentinfo">
+    <div class="container">
+      <hr class="footer-divider mt-0" />
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <a href="../index.html" class="footer-brand">Tutor<span class="brand-accent">Red</span></a>
+        <p class="footer-copy mb-0">© 2026 TutorRed · UADE · Grupo 9</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

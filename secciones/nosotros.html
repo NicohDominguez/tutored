@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conocé TutorRed — la plataforma de tutorías entre pares universitarios creada por estudiantes de UADE." />
+  <title>Nosotros — TutorRed</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar navbar-tutorred navbar-expand-lg fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand-tutorred" href="../index.html">Tutor<span class="brand-accent">Red</span></a>
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="buscar.html">Buscar Tutor</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ayuda">Ayuda</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a href="registro.html" class="btn-navy-outline text-decoration-none px-3 py-2" style="border:2px solid var(--navy); border-radius:8px; color:var(--navy); font-weight:600; min-height:44px; display:inline-flex; align-items:center;">Iniciar sesión</a>
+            <a href="registro.html" class="btn-navy text-decoration-none">Registrarse</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top: 76px;">
+
+    <!-- HERO -->
+    <section class="nosotros-hero" aria-labelledby="nosotrosHeroTitle">
+      <div class="container text-center">
+        <h1 class="hero-title" id="nosotrosHeroTitle">Sobre TutorRed</h1>
+        <p class="hero-subtitle mx-auto" style="max-width:650px;">
+          Nacimos de la frustración de no encontrar tutores confiables cuando más los necesitábamos.
+          Hoy somos una plataforma que conecta a la comunidad universitaria de forma organizada, rápida y segura.
+        </p>
+        <a href="registro.html" class="btn-amber text-decoration-none">
+          Sumarte a TutorRed <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- MISIÓN Y PROBLEMA -->
+    <section class="py-5" aria-labelledby="misionTitle">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="section-title" id="misionTitle">El problema que resolvemos</h2>
+            <p class="text-muted mb-4" style="line-height:1.8; font-size:.95rem;">
+              Los estudiantes universitarios tienen dificultad para encontrar tutores confiables,
+              disponibles y económicamente accesibles. La oferta institucional es limitada en horario
+              y cantidad, y no existe un canal organizado para conectar a quienes saben con quienes
+              necesitan aprender.
+            </p>
+            <blockquote class="p-4 rounded" style="background:var(--navy-light); border-left:4px solid var(--amber); font-style:italic; color:var(--navy);">
+              "¿Cómo podríamos ayudar a estudiantes universitarios a conectarse con tutores pares de
+              forma rápida y confiable para que ningún estudiante quede sin apoyo académico por falta
+              de tiempo, dinero o acceso a la oferta institucional?"
+              <cite class="d-block mt-2 fw-semibold" style="font-style:normal; font-size:.85rem;">
+                — Problem Statement TutorRed, Fase 1
+              </cite>
+            </blockquote>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="card-section text-center h-100">
+                  <div style="font-size:2rem; color:var(--amber); font-weight:700; line-height:1;">100%</div>
+                  <p class="text-muted mt-1 mb-0" style="font-size:.85rem;">de los entrevistados no contrataría un tutor sin referencias previas</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="card-section text-center h-100">
+                  <div style="font-size:2rem; color:var(--navy); font-weight:700; line-height:1;">80%</div>
+                  <p class="text-muted mt-1 mb-0" style="font-size:.85rem;">busca ayuda la semana previa al parcial, de noche</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="card-section text-center">
+                  <div style="font-size:2rem; color:var(--purple); font-weight:700; line-height:1;">0 h</div>
+                  <p class="text-muted mt-1 mb-0" style="font-size:.85rem;">de oferta institucional disponible después de las 20:00 hs, cuando más se necesita apoyo</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALLAZGOS DE INVESTIGACIÓN -->
+    <section class="py-5 section-bg-gray" aria-labelledby="insightsTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="insightsTitle">Lo que aprendimos investigando</h2>
+          <p class="section-subtitle">5 hallazgos clave que guiaron el diseño de TutorRed</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="insight-card">
+              <h3 class="fs-6 fw-bold text-navy mb-2">
+                <span class="badge rounded-pill me-2" style="background:var(--amber); font-size:.75rem;">Insight 1</span>
+                La confianza es la barrera principal
+              </h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                El 100% de los entrevistados no contrataría un tutor sin referencias o calificaciones previas.
+                El precio es un factor secundario frente a la confianza.
+              </p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="insight-card">
+              <h3 class="fs-6 fw-bold text-navy mb-2">
+                <span class="badge rounded-pill me-2" style="background:var(--amber); font-size:.75rem;">Insight 2</span>
+                La informalidad genera abandono
+              </h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                El proceso por WhatsApp y redes implica alta fricción: mensajes sin respuesta,
+                cancelaciones de último momento y falta de confirmación, lo que lleva al abandono antes de concretar.
+              </p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="insight-card">
+              <h3 class="fs-6 fw-bold text-navy mb-2">
+                <span class="badge rounded-pill me-2" style="background:var(--amber); font-size:.75rem;">Insight 3</span>
+                El momento crítico es nocturno
+              </h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                El 80% busca ayuda entre las 20 y la medianoche, la semana previa al parcial.
+                La oferta institucional es nula en ese horario.
+              </p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="insight-card">
+              <h3 class="fs-6 fw-bold text-navy mb-2">
+                <span class="badge rounded-pill me-2" style="background:var(--amber); font-size:.75rem;">Insight 4</span>
+                Los tutores quieren organizarse
+              </h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Estudiantes avanzados tienen interés en tutorear, pero sin una plataforma no saben cómo
+                fijar precios, gestionar horarios ni cobrar de manera ordenada.
+              </p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="insight-card">
+              <h3 class="fs-6 fw-bold text-navy mb-2">
+                <span class="badge rounded-pill me-2" style="background:var(--amber); font-size:.75rem;">Insight 5</span>
+                Incertidumbre sobre calidad
+              </h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                "No sé si me va a servir" apareció en el 100% de las entrevistas.
+                El riesgo percibido de perder tiempo es mayor que el riesgo económico.
+              </p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4 d-flex align-items-center justify-content-center">
+            <div class="text-center">
+              <div class="step-icon mx-auto"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
+              <p class="text-muted" style="font-size:.875rem;">
+                Cada funcionalidad de TutorRed fue diseñada a partir de estos hallazgos de investigación con usuarios reales.
+              </p>
+              <a href="buscar.html" class="btn-navy-outline text-decoration-none" style="background:transparent; font-size:.875rem; padding:.5rem 1rem;">
+                Conocer la plataforma
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA (detallado) -->
+    <section class="py-5" aria-labelledby="comoDetalladoTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="comoDetalladoTitle">Cómo funciona en detalle</h2>
+          <p class="section-subtitle">El flujo completo desde que llegás hasta que terminás tu sesión</p>
+        </div>
+        <div class="row g-4">
+          <!-- Paso 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">1</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Buscás tu materia</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Usás el buscador con autocompletado. Podés filtrar por precio, horario y calificación.
+                El <strong>Modo Urgente</strong> te muestra quién está disponible en las próximas 2 horas.
+              </p>
+            </div>
+          </div>
+          <!-- Paso 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">2</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Evaluás sin riesgo</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                En el perfil del tutor ves: calificación, reseñas reales con nombre del autor,
+                video de presentación de 30 segundos y calendario de disponibilidad en tiempo real.
+                Todo esto <em>antes</em> de reservar.
+              </p>
+            </div>
+          </div>
+          <!-- Paso 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">3</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Reservás en 3 pasos</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Elegís fecha, horario y modalidad (online o presencial). Calculás el costo en tiempo real.
+                Confirmación inmediata por email al estudiante y al tutor.
+              </p>
+            </div>
+          </div>
+          <!-- Paso 4 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">4</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Recordatorio automático</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Recibís un recordatorio 24 horas y 1 hora antes de la sesión.
+                El enlace de videollamada ya está listo en tu panel, sin instalar nada.
+              </p>
+            </div>
+          </div>
+          <!-- Paso 5 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">5</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Realizás la sesión</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Para sesiones online: accedés al enlace desde tu panel.
+                Para presenciales: recibís la dirección del tutor. Sin complicaciones.
+              </p>
+            </div>
+          </div>
+          <!-- Paso 6 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card-section h-100">
+              <div class="step-number mx-0 mb-3" style="width:32px; height:32px; font-size:.85rem; margin-left:0!important;">6</div>
+              <h3 class="fs-6 fw-bold text-navy mb-2">Valoración post-sesión</h3>
+              <p class="text-muted mb-0" style="font-size:.875rem;">
+                Ambas partes valoran la sesión. El pago al tutor se libera cuando el estudiante califica.
+                La reseña queda pública y ayuda a futuros estudiantes a tomar mejores decisiones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="py-5 section-bg-gray" aria-labelledby="equipoTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="equipoTitle">El equipo detrás de TutorRed</h2>
+          <p class="section-subtitle">Estudiantes de UADE · Diseño y Desarrollo Web · Grupo 9 · 2026</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-sm-6 col-md-4">
+            <div class="card-section text-center h-100">
+              <div class="tutor-avatar-lg avatar-navy mx-auto mb-3" aria-hidden="true">ND</div>
+              <h3 class="fs-6 fw-bold text-navy mb-1">Nicolás Domínguez</h3>
+              <p class="text-muted mb-1" style="font-size:.85rem;">Legajo: 1238672</p>
+              <span class="badge rounded-pill" style="background:var(--navy-light); color:var(--navy); font-size:.75rem;">Frontend Developer</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="card-section text-center h-100">
+              <div class="tutor-avatar-lg avatar-purple mx-auto mb-3" aria-hidden="true">AM</div>
+              <h3 class="fs-6 fw-bold text-navy mb-1">Andrés Moriset</h3>
+              <p class="text-muted mb-1" style="font-size:.85rem;">Legajo: 1235607</p>
+              <span class="badge rounded-pill" style="background:var(--navy-light); color:var(--navy); font-size:.75rem;">UX Researcher</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-4">
+            <div class="card-section text-center h-100">
+              <div class="tutor-avatar-lg avatar-teal mx-auto mb-3" aria-hidden="true">FP</div>
+              <h3 class="fs-6 fw-bold text-navy mb-1">Franco Puricelli</h3>
+              <p class="text-muted mb-1" style="font-size:.85rem;">Legajo: 1234506</p>
+              <span class="badge rounded-pill" style="background:var(--navy-light); color:var(--navy); font-size:.75rem;">UI Designer · QA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-5" id="ayuda" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="faqTitle">Preguntas frecuentes</h2>
+          <p class="section-subtitle">Todo lo que necesitás saber antes de empezar</p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Cómo se verifica la identidad de los tutores?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                Los tutores envían su credencial universitaria y número de legajo durante el registro.
+                Nuestro equipo verifica la información con la institución antes de activar el perfil.
+                El badge "Tutor Verificado" solo aparece una vez completada esta validación.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Qué pasa si el tutor no se presenta a la sesión?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                El pago al tutor solo se libera después de que el estudiante complete la valoración post-sesión.
+                Si la sesión no se realizó, podés reportarlo y el monto es devuelto automáticamente en un plazo de 48 horas.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Puedo tutorear sin cobrar dinero?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                Sí. TutorRed ofrece la opción de <strong>intercambio de conocimientos</strong>:
+                enseñás algo que sabés a cambio de recibir una tutoría en otra materia.
+                Este sistema es completamente gratuito y sin comisión de la plataforma.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Cuánto cobra TutorRed por cada sesión?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                TutorRed cobra una comisión del 10% sobre el monto de las tutorías pagas.
+                Esta comisión cubre los costos operativos de la plataforma.
+                Las sesiones de intercambio de conocimientos son completamente gratuitas.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Puedo cancelar o reprogramar una sesión?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                Podés cancelar hasta 24 horas antes de la sesión sin cargo.
+                Las cancelaciones con menos de 24 horas de anticipación pueden implicar una penalización.
+                Para reprogramar, accedé a "Mis reservas" en tu panel y elegí una nueva fecha.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" role="button" tabindex="0" aria-expanded="false">
+                ¿Qué pasa si no estoy conforme con la sesión?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </div>
+              <div class="faq-answer">
+                Podés dejar una reseña honesta en la valoración post-sesión. Si considerás que hubo
+                un problema grave, podés contactar a nuestro soporte desde el panel.
+                Evaluamos cada caso de forma individual y buscamos una resolución justa para ambas partes.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Contacto soporte -->
+        <div class="text-center mt-5">
+          <p class="text-muted mb-3">¿Tenés otra pregunta que no está aquí?</p>
+          <a href="mailto:soporte@tutorred.com" class="btn-navy text-decoration-none">
+            <i class="bi bi-envelope me-2"></i>Contactar soporte
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-5" style="background: linear-gradient(135deg, var(--navy) 0%, var(--purple) 100%);" aria-labelledby="ctaFinalTitle">
+      <div class="container text-center">
+        <h2 class="section-title mb-3" id="ctaFinalTitle" style="color:white;">¿Listo para empezar?</h2>
+        <p class="mb-4" style="color:rgba(255,255,255,.85); font-size:1rem;">
+          Creá tu cuenta gratis en menos de 2 minutos y conectate con la comunidad universitaria.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="registro.html" class="btn-amber text-decoration-none">
+            Crear cuenta gratis <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="buscar.html" class="btn-navy-outline text-decoration-none" style="border-color:rgba(255,255,255,.5)!important; color:white!important; background:transparent;">
+            Explorar tutores
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER COMPLETO -->
+  <footer class="pt-5 pb-4" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <a href="../index.html" class="footer-brand d-block mb-3">Tutor<span class="brand-accent">Red</span></a>
+          <p style="font-size:.875rem; color:rgba(255,255,255,.65);">
+            Plataforma de tutorías entre pares universitarios.
+            Conectamos a quienes saben con quienes quieren aprender.
+          </p>
+          <p style="font-size:.8rem; color:rgba(255,255,255,.45);">UADE · Diseño y Desarrollo Web · Grupo 9 · 2026</p>
+        </div>
+        <div class="col-sm-6 col-lg-2 offset-lg-1">
+          <h6>Plataforma</h6>
+          <a href="buscar.html">Buscar tutores</a>
+          <a href="registro.html">Ser tutor</a>
+          <a href="registro.html">Registrarse</a>
+          <a href="#">Cómo funciona</a>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h6>Soporte</h6>
+          <a href="#ayuda">Preguntas frecuentes</a>
+          <a href="#ayuda">Centro de ayuda</a>
+          <a href="mailto:soporte@tutorred.com">Contacto</a>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h6>Legal</h6>
+          <a href="#">Términos y condiciones</a>
+          <a href="#">Política de privacidad</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="footer-copy mb-0">© 2026 TutorRed. Todos los derechos reservados.</p>
+        <p class="footer-copy mb-0">Domínguez · Moriset · Puricelli — Grupo 9 · UADE</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

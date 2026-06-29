@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TutorRed - Plataforma de tutorías entre pares universitarios. Encontrá el tutor que necesitás, cuando lo necesitás." />
+  <title>TutorRed - Tutorías entre Pares Universitarios</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Estilos propios -->
+  <link href="assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- navbar -->
+  <header>
+    <nav class="navbar navbar-tutorred navbar-expand-lg fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand-tutorred" href="index.html" aria-label="TutorRed - Inicio">
+          Tutor<span class="brand-accent">Red</span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="secciones/buscar.html">Buscar Tutor</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="secciones/nosotros.html">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="secciones/nosotros.html#ayuda">Ayuda</a>
+            </li>
+          </ul>
+          <div class="d-flex gap-2 align-items-center">
+            <a href="secciones/registro.html" class="btn-navy-outline text-decoration-none px-3 py-2 rounded" style="font-weight:600; border:2px solid var(--navy); border-radius:8px; color:var(--navy); min-height:44px; display:inline-flex; align-items:center;">
+              Iniciar sesión
+            </a>
+            <a href="secciones/registro.html" class="btn-navy text-decoration-none">
+              Registrarse
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="hero-section" style="padding-top: 7rem;" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-8 mx-auto text-center">
+            <h1 class="hero-title" id="heroTitle">
+              Encontrá al tutor que necesitás,<br class="d-none d-md-block" />
+              cuando lo necesitás
+            </h1>
+            <p class="hero-subtitle">
+              Conectamos estudiantes universitarios con tutores pares verificados.<br class="d-none d-md-block" />
+              Confiable, rápido y accesible — sin salir de la plataforma.
+            </p>
+
+            <!-- Search box -->
+            <div class="search-box" role="search" style="position:relative;">
+              <div class="d-flex align-items-center gap-2 flex-wrap flex-sm-nowrap p-1">
+                <div class="flex-grow-1 position-relative">
+                  <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control border-0 shadow-none"
+                    placeholder="ej: Algoritmos, Cálculo II, Base de Datos..."
+                    aria-label="Buscar materia"
+                    autocomplete="off"
+                  />
+                  <div id="searchDropdown" class="search-dropdown" role="listbox" aria-label="Sugerencias de materias"></div>
+                </div>
+                <select class="form-select" style="max-width:160px; border:none; border-left:1px solid #ccc; border-radius:0;" aria-label="Seleccionar horario">
+                  <option value="">Cualquier horario</option>
+                  <option value="manana">Mañana (8-13h)</option>
+                  <option value="tarde">Tarde (13-19h)</option>
+                  <option value="noche">Noche (19-24h)</option>
+                </select>
+                <a href="secciones/buscar.html" class="btn-navy text-decoration-none flex-shrink-0">
+                  <i class="bi bi-search me-1"></i> Buscar
+                </a>
+              </div>
+            </div>
+
+            <!-- Modo Urgente -->
+            <div class="mt-3">
+              <a href="secciones/buscar.html?urgente=1" class="btn-urgent text-decoration-none d-inline-flex align-items-center gap-2">
+                <i class="bi bi-clock-fill"></i>
+                Modo Urgente — tutores disponibles ahora
+              </a>
+            </div>
+
+            <!-- Stats rápidas -->
+            <div class="d-flex justify-content-center gap-4 mt-4 flex-wrap">
+              <div class="text-white-50 text-center" style="font-size:.85rem;">
+                <strong class="d-block text-white fs-5">+500</strong>tutores verificados
+              </div>
+              <div class="text-white-50 text-center" style="font-size:.85rem;">
+                <strong class="d-block text-white fs-5">4.8★</strong>calificación promedio
+              </div>
+              <div class="text-white-50 text-center" style="font-size:.85rem;">
+                <strong class="d-block text-white fs-5">+40</strong>materias disponibles
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- tutores destacados -->
+    <section class="py-5" aria-labelledby="tutoresTitle">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="section-title" id="tutoresTitle">Tutores Destacados</h2>
+          <p class="section-subtitle">Los más valorados por la comunidad universitaria esta semana</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1 -->
+          <div class="col-sm-6 col-lg-3">
+            <article class="tutor-card" aria-label="Tutor: Lucía Ramírez">
+              <div class="tutor-card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="tutor-avatar avatar-navy" aria-hidden="true">LR</div>
+                  <div>
+                    <h3 class="fs-6 mb-0 fw-bold text-navy">Lucía Ramírez</h3>
+                    <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+                  </div>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Algoritmos · Programación II</p>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="stars">★★★★★</span>
+                  <span class="fw-bold">4.9</span>
+                  <span class="text-muted" style="font-size:.8rem;">(23 reseñas)</span>
+                </div>
+                <p class="fw-bold text-navy mb-1">$800 / hora</p>
+                <p class="text-muted mb-3" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible hoy 20:00 hs</p>
+                <a href="secciones/perfil-tutor.html" class="btn-ver-perfil">Ver perfil</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-sm-6 col-lg-3">
+            <article class="tutor-card" aria-label="Tutor: Mateo García">
+              <div class="tutor-card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="tutor-avatar avatar-purple" aria-hidden="true">MG</div>
+                  <div>
+                    <h3 class="fs-6 mb-0 fw-bold text-navy">Mateo García</h3>
+                    <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificado</span>
+                  </div>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Cálculo · Álgebra Lineal</p>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="stars">★★★★★</span>
+                  <span class="fw-bold">4.7</span>
+                  <span class="text-muted" style="font-size:.8rem;">(18 reseñas)</span>
+                </div>
+                <p class="fw-bold text-navy mb-1">$600 / hora</p>
+                <p class="text-muted mb-3" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible mañana 20:00 hs</p>
+                <a href="secciones/perfil-tutor.html" class="btn-ver-perfil">Ver perfil</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-sm-6 col-lg-3">
+            <article class="tutor-card" aria-label="Tutora: Sofía Torres">
+              <div class="tutor-card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="tutor-avatar avatar-teal" aria-hidden="true">ST</div>
+                  <div>
+                    <h3 class="fs-6 mb-0 fw-bold text-navy">Sofía Torres</h3>
+                    <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+                  </div>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Física I · Química</p>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="stars">★★★★★</span>
+                  <span class="fw-bold">4.8</span>
+                  <span class="text-muted" style="font-size:.8rem;">(31 reseñas)</span>
+                </div>
+                <p class="fw-bold text-navy mb-1">$700 / hora</p>
+                <p class="text-muted mb-3" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Disponible hoy 21:00 hs</p>
+                <a href="secciones/perfil-tutor.html" class="btn-ver-perfil">Ver perfil</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col-sm-6 col-lg-3">
+            <article class="tutor-card" aria-label="Tutor: Diego Martínez">
+              <div class="tutor-card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="tutor-avatar avatar-brown" aria-hidden="true">DM</div>
+                  <div>
+                    <h3 class="fs-6 mb-0 fw-bold text-navy">Diego Martínez</h3>
+                    <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verificado</span>
+                  </div>
+                </div>
+                <p class="text-muted mb-1" style="font-size:.85rem;"><i class="bi bi-book me-1"></i>Base de Datos · SQL</p>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="stars">★★★★☆</span>
+                  <span class="fw-bold">4.6</span>
+                  <span class="text-muted" style="font-size:.8rem;">(14 reseñas)</span>
+                </div>
+                <p class="fw-bold text-navy mb-1">$650 / hora</p>
+                <p class="text-muted mb-3" style="font-size:.8rem;"><i class="bi bi-clock me-1"></i>Sábado todo el día</p>
+                <a href="secciones/perfil-tutor.html" class="btn-ver-perfil">Ver perfil</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="secciones/buscar.html" class="btn-navy-outline text-decoration-none">
+            Ver todos los tutores <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- como funciona -->
+    <section class="py-5 section-bg-gray" aria-labelledby="comoTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="comoTitle">¿Cómo funciona TutorRed?</h2>
+          <p class="section-subtitle">En 3 pasos simples conectás con el tutor ideal</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4 text-center">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </div>
+            <h3 class="fs-5 text-navy fw-bold mb-2">Buscá tu materia</h3>
+            <p class="text-muted" style="font-size:.95rem;">
+              Ingresá la materia en la que necesitás ayuda. Filtrá por horario, precio y calificación.
+              Si tenés urgencia, usá el <strong>Modo Urgente</strong> para ver quién está disponible ahora mismo.
+            </p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <i class="bi bi-person-check" aria-hidden="true"></i>
+            </div>
+            <h3 class="fs-5 text-navy fw-bold mb-2">Evaluá sin riesgo</h3>
+            <p class="text-muted" style="font-size:.95rem;">
+              Revisá el perfil completo del tutor: calificación, reseñas reales,
+              video de presentación de 30 segundos y disponibilidad horaria — todo
+              <strong>antes</strong> de comprometerte con una sesión.
+            </p>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <i class="bi bi-calendar-check" aria-hidden="true"></i>
+            </div>
+            <h3 class="fs-5 text-navy fw-bold mb-2">Reservá y aprendé</h3>
+            <p class="text-muted" style="font-size:.95rem;">
+              Confirmá la sesión en 3 pasos. Recibís confirmación inmediata por email
+              y un recordatorio 24 horas antes. Online o presencial: vos elegís.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- estadisticas -->
+    <section class="py-5" aria-label="Estadísticas de TutorRed">
+      <div class="container">
+        <div class="row text-center g-4 justify-content-center">
+          <div class="col-6 col-md-3">
+            <div class="stat-number" aria-label="Más de 500 sesiones realizadas">500+</div>
+            <div class="stat-label">Sesiones realizadas</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Tutores verificados</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number" aria-label="Calificación promedio 4.8 estrellas">4.8★</div>
+            <div class="stat-label">Calificación promedio</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">40+</div>
+            <div class="stat-label">Materias disponibles</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- cta registro -->
+    <section class="py-5 section-bg-gray" aria-labelledby="ctaTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="ctaTitle">¿Qué sos en TutorRed?</h2>
+          <p class="section-subtitle">Elegí tu rol y comenzá hoy</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-5">
+            <div class="cta-card cta-card-student shadow">
+              <div class="mb-3" aria-hidden="true"><i class="bi bi-mortarboard-fill" style="font-size:2.5rem; color:white;"></i></div>
+              <h3 class="fs-4 fw-bold mb-3" style="color:white;">Soy Estudiante</h3>
+              <p style="color:rgba(255,255,255,0.85); margin-bottom:1.5rem; font-size:.95rem;">
+                Encontrá tutores verificados para cualquier materia.
+                Reservá en minutos y aprendé con alguien que ya pasó por lo mismo que vos.
+              </p>
+              <a href="secciones/registro.html" class="btn-amber text-decoration-none">
+                Buscar un tutor <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="cta-card cta-card-tutor shadow">
+              <div class="mb-3" aria-hidden="true"><i class="bi bi-lightbulb-fill" style="font-size:2.5rem; color:var(--amber);"></i></div>
+              <h3 class="fs-4 fw-bold mb-3 text-navy">Soy Tutor</h3>
+              <p class="text-muted mb-4" style="font-size:.95rem;">
+                Compartí lo que sabés y generá ingresos con flexibilidad.
+                Creá tu perfil, fijá tus precios y gestioná todo desde un panel propio.
+              </p>
+              <a href="secciones/registro.html" class="btn-navy text-decoration-none">
+                Ser tutor <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- testimonios -->
+    <section class="py-5" aria-labelledby="testimoniosTitle">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="section-title" id="testimoniosTitle">Lo que dicen nuestros usuarios</h2>
+          <p class="section-subtitle">Historias reales de la comunidad TutorRed</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <blockquote class="card-section h-100">
+              <div class="stars mb-2">★★★★★</div>
+              <p class="text-muted fst-italic mb-3">
+                "Iba a recursar Algoritmos. Encontré a Lucía en TutorRed y en 3 sesiones entendí todo lo que no había podido en 4 meses."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div class="reviewer-avatar avatar-blue" style="width:36px; height:36px; font-size:.7rem;" aria-hidden="true">JP</div>
+                <div>
+                  <strong style="font-size:.875rem;">Joaquín P.</strong>
+                  <div class="text-muted" style="font-size:.8rem;">Ing. en Sistemas - UADE</div>
+                </div>
+              </div>
+            </blockquote>
+          </div>
+          <div class="col-md-4">
+            <blockquote class="card-section h-100">
+              <div class="stars mb-2">★★★★★</div>
+              <p class="text-muted fst-italic mb-3">
+                "Empecé a dar tutorías de Cálculo y en el primer mes ya cubrí el costo del cuatrimestre. La plataforma hace todo fácil."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div class="reviewer-avatar avatar-teal" style="width:36px; height:36px; font-size:.7rem;" aria-hidden="true">MG</div>
+                <div>
+                  <strong style="font-size:.875rem;">Mateo G.</strong>
+                  <div class="text-muted" style="font-size:.8rem;">Tutor verificado - UADE</div>
+                </div>
+              </div>
+            </blockquote>
+          </div>
+          <div class="col-md-4">
+            <blockquote class="card-section h-100">
+              <div class="stars mb-2">★★★★★</div>
+              <p class="text-muted fst-italic mb-3">
+                "Lo que más me gustó fue poder ver las reseñas antes de reservar. No tuve que arriesgar tiempo con alguien que no sabe explicar."
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <div class="reviewer-avatar avatar-dark" style="width:36px; height:36px; font-size:.7rem;" aria-hidden="true">VL</div>
+                <div>
+                  <strong style="font-size:.875rem;">Valentina L.</strong>
+                  <div class="text-muted" style="font-size:.8rem;">Estudiante - UADE</div>
+                </div>
+              </div>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="pt-5 pb-4" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <a href="index.html" class="footer-brand d-block mb-3">
+            Tutor<span class="brand-accent">Red</span>
+          </a>
+          <p style="font-size:.875rem; color:rgba(255,255,255,0.65);">
+            Plataforma de tutorías entre pares universitarios.
+            Conectamos a quienes saben con quienes quieren aprender.
+          </p>
+          <p style="font-size:.8rem; color:rgba(255,255,255,0.45);">
+            UADE · Diseño y Desarrollo Web · Grupo 9 · 2026
+          </p>
+        </div>
+        <div class="col-sm-6 col-lg-2 offset-lg-1">
+          <h6>Plataforma</h6>
+          <a href="secciones/buscar.html">Buscar tutores</a>
+          <a href="secciones/registro.html">Ser tutor</a>
+          <a href="secciones/registro.html">Registrarse</a>
+          <a href="secciones/nosotros.html">Cómo funciona</a>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h6>Soporte</h6>
+          <a href="secciones/nosotros.html#ayuda">Preguntas frecuentes</a>
+          <a href="secciones/nosotros.html#ayuda">Centro de ayuda</a>
+          <a href="secciones/nosotros.html">Contacto</a>
+        </div>
+        <div class="col-sm-6 col-lg-2">
+          <h6>Legal</h6>
+          <a href="#">Términos y condiciones</a>
+          <a href="#">Política de privacidad</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="footer-copy mb-0">© 2026 TutorRed. Todos los derechos reservados.</p>
+        <p class="footer-copy mb-0">Domínguez · Moriset · Puricelli — Grupo 9</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Script propio -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

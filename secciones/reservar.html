@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reservá tu sesión de tutoría con Lucía Ramírez en TutorRed." />
+  <title>Reservar Sesión — TutorRed</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar navbar-tutorred navbar-expand-lg fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand-tutorred" href="../index.html">Tutor<span class="brand-accent">Red</span></a>
+        <div class="ms-auto d-flex align-items-center gap-3 text-muted" style="font-size:.875rem;">
+          <i class="bi bi-lock me-1"></i>Reserva segura
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main style="padding-top: 80px; padding-bottom: 3rem;">
+    <div class="container py-4">
+      <div class="booking-container">
+
+        <!-- TUTOR RESUMEN -->
+        <div class="d-flex align-items-center gap-3 mb-4 p-3 rounded" style="background:var(--navy-light);">
+          <div class="tutor-avatar avatar-navy" aria-hidden="true">LR</div>
+          <div>
+            <strong class="text-navy">Lucía Ramírez</strong>
+            <span class="badge-verified ms-2"><i class="bi bi-patch-check-fill"></i> Verificada</span>
+            <div class="text-muted" style="font-size:.85rem;">Algoritmos · Programación II &nbsp;·&nbsp; <span class="stars">★★★★★</span> 4.9</div>
+          </div>
+          <div class="ms-auto text-end">
+            <strong class="text-navy" style="font-size:1.1rem;">$800/h</strong>
+          </div>
+        </div>
+
+        <!-- INDICADOR DE PROGRESO -->
+        <div class="progress-steps mb-4" role="list" aria-label="Pasos del proceso de reserva">
+          <div role="listitem" class="text-center">
+            <div class="step-circle active" id="circle1" aria-current="step">1</div>
+            <div class="step-label active" id="label1">Fecha y hora</div>
+          </div>
+          <div class="step-connector" id="connector1" aria-hidden="true"></div>
+          <div role="listitem" class="text-center">
+            <div class="step-circle pending" id="circle2">2</div>
+            <div class="step-label" id="label2">Confirmar</div>
+          </div>
+          <div class="step-connector" id="connector2" aria-hidden="true"></div>
+          <div role="listitem" class="text-center">
+            <div class="step-circle pending" id="circle3">3</div>
+            <div class="step-label" id="label3">Pago</div>
+          </div>
+        </div>
+
+        <!-- paso 1 -->
+        <section id="step1" class="card-section" aria-labelledby="step1Title">
+          <h1 class="fs-5 fw-bold text-navy mb-4" id="step1Title">
+            <span class="step-number d-inline-flex me-2" style="width:24px; height:24px; font-size:.75rem; margin:0;">1</span>
+            Seleccioná fecha y horario
+          </h1>
+
+          <!-- Modalidad -->
+          <div class="mb-4">
+            <label class="form-label">Modalidad de la sesión</label>
+            <div class="modality-group" role="group" aria-label="Seleccionar modalidad">
+              <div class="modality-option selected" data-value="Online" role="button" tabindex="0" aria-pressed="true">
+                <i class="bi bi-laptop" aria-hidden="true"></i> Online
+              </div>
+              <div class="modality-option" data-value="Presencial" role="button" tabindex="0" aria-pressed="false">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i> Presencial
+              </div>
+            </div>
+          </div>
+
+          <!-- Duración -->
+          <div class="mb-4">
+            <label class="form-label">Duración de la sesión</label>
+            <div class="d-flex gap-3 flex-wrap">
+              <div>
+                <input type="radio" name="duration" id="dur1" value="1" class="duration-radio visually-hidden" checked />
+                <label for="dur1" class="duration-label">
+                  <i class="bi bi-clock" aria-hidden="true"></i> 1 hora — $800
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="duration" id="dur2" value="2" class="duration-radio visually-hidden" />
+                <label for="dur2" class="duration-label">
+                  <i class="bi bi-clock" aria-hidden="true"></i> 2 horas — $1.600
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendario -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="form-label mb-0">Seleccioná un día disponible — Julio 2026</label>
+              <div style="font-size:.75rem; color:var(--gray-mid);">
+                <span style="display:inline-block; width:10px; height:10px; background:var(--navy-light); border-radius:2px; margin-right:4px;"></span>Disponible
+                <span style="display:inline-block; width:10px; height:10px; background:var(--navy); border-radius:2px; margin:0 4px 0 10px;"></span>Seleccionado
+              </div>
+            </div>
+
+            <div class="calendar-grid mb-1" aria-hidden="true">
+              <div class="calendar-day-label">Lu</div>
+              <div class="calendar-day-label">Ma</div>
+              <div class="calendar-day-label">Mi</div>
+              <div class="calendar-day-label">Ju</div>
+              <div class="calendar-day-label">Vi</div>
+              <div class="calendar-day-label">Sá</div>
+              <div class="calendar-day-label">Do</div>
+            </div>
+            <div class="calendar-grid" role="grid" aria-label="Seleccionar fecha">
+              <div class="calendar-day empty"></div>
+              <div class="calendar-day unavailable">1</div>
+              <div class="calendar-day available" data-date="2026-07-02" data-label="Miér 2/7" tabindex="0" role="gridcell" aria-label="Miércoles 2 de julio">2</div>
+              <div class="calendar-day unavailable">3</div>
+              <div class="calendar-day available" data-date="2026-07-04" data-label="Vier 4/7" tabindex="0" role="gridcell" aria-label="Viernes 4 de julio">4</div>
+              <div class="calendar-day available" data-date="2026-07-05" data-label="Sáb 5/7" tabindex="0" role="gridcell" aria-label="Sábado 5 de julio">5</div>
+              <div class="calendar-day unavailable">6</div>
+              <div class="calendar-day unavailable">7</div>
+              <div class="calendar-day unavailable">8</div>
+              <div class="calendar-day available" data-date="2026-07-09" data-label="Miér 9/7" tabindex="0" role="gridcell" aria-label="Miércoles 9 de julio">9</div>
+              <div class="calendar-day unavailable">10</div>
+              <div class="calendar-day available" data-date="2026-07-11" data-label="Vier 11/7" tabindex="0" role="gridcell" aria-label="Viernes 11 de julio">11</div>
+              <div class="calendar-day available" data-date="2026-07-12" data-label="Sáb 12/7" tabindex="0" role="gridcell" aria-label="Sábado 12 de julio">12</div>
+              <div class="calendar-day unavailable">13</div>
+              <div class="calendar-day available" data-date="2026-07-14" data-label="Lun 14/7" tabindex="0" role="gridcell" aria-label="Lunes 14 de julio">14</div>
+              <div class="calendar-day unavailable">15</div>
+              <div class="calendar-day available" data-date="2026-07-16" data-label="Miér 16/7" tabindex="0" role="gridcell" aria-label="Miércoles 16 de julio">16</div>
+              <div class="calendar-day unavailable">17</div>
+              <div class="calendar-day available" data-date="2026-07-18" data-label="Vier 18/7" tabindex="0" role="gridcell" aria-label="Viernes 18 de julio">18</div>
+              <div class="calendar-day available" data-date="2026-07-19" data-label="Sáb 19/7" tabindex="0" role="gridcell" aria-label="Sábado 19 de julio">19</div>
+              <div class="calendar-day unavailable">20</div>
+            </div>
+          </div>
+
+          <!-- Horarios disponibles -->
+          <div class="mb-4">
+            <label class="form-label">Horarios disponibles</label>
+            <div class="d-flex flex-wrap gap-2" role="group" aria-label="Seleccionar horario">
+              <div class="time-slot" tabindex="0" role="button" aria-pressed="false">10:00 hs</div>
+              <div class="time-slot" tabindex="0" role="button" aria-pressed="false">12:00 hs</div>
+              <div class="time-slot disabled" tabindex="-1" role="button" aria-disabled="true" aria-label="14:00 no disponible">14:00 hs</div>
+              <div class="time-slot" tabindex="0" role="button" aria-pressed="false">16:00 hs</div>
+              <div class="time-slot" tabindex="0" role="button" aria-pressed="false">20:00 hs</div>
+              <div class="time-slot" tabindex="0" role="button" aria-pressed="false">22:00 hs</div>
+            </div>
+            <p class="text-muted mt-2 mb-0" style="font-size:.8rem;">
+              <i class="bi bi-info-circle me-1"></i>Los horarios cambian según el día seleccionado.
+            </p>
+          </div>
+
+          <!-- Precio total -->
+          <div class="p-3 rounded mb-4 d-flex justify-content-between align-items-center" style="background:var(--navy-light);">
+            <span class="text-muted" style="font-size:.9rem;">Total estimado:</span>
+            <div class="text-end">
+              <span class="price-big" id="totalPrice">$800</span>
+              <div class="price-label">IVA incluido · comisión plataforma 10%</div>
+            </div>
+          </div>
+
+          <button id="continueBtn" class="btn-navy w-100" disabled aria-label="Continuar al paso 2">
+            Continuar <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+          <p class="text-center text-muted mt-2 mb-0" style="font-size:.8rem;">
+            Seleccioná un día y un horario para continuar
+          </p>
+        </section>
+
+        <!-- paso 2 -->
+        <section id="step2" class="card-section" style="display:none;" aria-labelledby="step2Title">
+          <h2 class="fs-5 fw-bold text-navy mb-4" id="step2Title">
+            <span class="step-number d-inline-flex me-2" style="width:24px; height:24px; font-size:.75rem; margin:0;">2</span>
+            Confirmá los datos de tu sesión
+          </h2>
+
+          <table class="table table-borderless mb-4" aria-label="Resumen de la reserva">
+            <tbody>
+              <tr>
+                <td class="text-muted" style="font-size:.9rem; width:40%;">Tutor</td>
+                <td class="fw-semibold" id="summaryTutor">Lucía Ramírez</td>
+              </tr>
+              <tr>
+                <td class="text-muted" style="font-size:.9rem;">Fecha</td>
+                <td class="fw-semibold" id="summaryDate">—</td>
+              </tr>
+              <tr>
+                <td class="text-muted" style="font-size:.9rem;">Horario</td>
+                <td class="fw-semibold" id="summaryTime">—</td>
+              </tr>
+              <tr>
+                <td class="text-muted" style="font-size:.9rem;">Modalidad</td>
+                <td class="fw-semibold" id="summaryModality">Online</td>
+              </tr>
+              <tr>
+                <td class="text-muted" style="font-size:.9rem;">Duración</td>
+                <td class="fw-semibold" id="summaryDuration">—</td>
+              </tr>
+              <tr class="border-top">
+                <td class="fw-bold text-navy">Total</td>
+                <td class="fw-bold text-navy fs-5" id="summaryPrice">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="p-3 rounded mb-4" style="background:#f0fff4; border:1px solid #c3e6cb;">
+            <p class="mb-1" style="font-size:.875rem; color:#155724;">
+              <i class="bi bi-info-circle-fill me-2"></i>
+              <strong>¿Cómo funciona el pago?</strong>
+            </p>
+            <p class="mb-0 text-muted" style="font-size:.83rem;">
+              El pago se reserva en la plataforma y se libera al tutor recién después de que completés
+              la valoración post-sesión. Si la sesión no se realiza, el monto es devuelto automáticamente.
+            </p>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button id="backBtn2" class="btn-navy-outline flex-shrink-0" style="background:transparent;">
+              <i class="bi bi-arrow-left me-1"></i> Volver
+            </button>
+            <button id="continueBtn2" class="btn-navy flex-grow-1">
+              Continuar al pago <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- paso 3 -->
+        <section id="step3" class="card-section" style="display:none;" aria-labelledby="step3Title">
+          <h2 class="fs-5 fw-bold text-navy mb-4" id="step3Title">
+            <span class="step-number d-inline-flex me-2" style="width:24px; height:24px; font-size:.75rem; margin:0;">3</span>
+            Método de pago
+          </h2>
+
+          <fieldset>
+            <legend class="form-label">Seleccioná cómo querés pagar</legend>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <label class="p-3 rounded border d-flex align-items-center gap-3 cursor-pointer" style="cursor:pointer; border-color:var(--border) !important; transition: border-color .15s;">
+                <input type="radio" name="payMethod" value="tarjeta" class="form-check-input mt-0" style="width:18px; height:18px;" />
+                <div>
+                  <div class="fw-semibold"><i class="bi bi-credit-card me-2"></i>Tarjeta de crédito / débito</div>
+                  <div class="text-muted" style="font-size:.82rem;">Visa, Mastercard, Cabal · Pago seguro · Comisión plataforma 10%</div>
+                </div>
+              </label>
+
+              <label class="p-3 rounded border d-flex align-items-center gap-3 cursor-pointer" style="cursor:pointer; border-color:var(--border) !important; transition: border-color .15s;">
+                <input type="radio" name="payMethod" value="mercadopago" class="form-check-input mt-0" style="width:18px; height:18px;" />
+                <div>
+                  <div class="fw-semibold"><i class="bi bi-wallet2 me-2"></i>MercadoPago</div>
+                  <div class="text-muted" style="font-size:.82rem;">Saldo en cuenta o QR · Comisión plataforma 10%</div>
+                </div>
+              </label>
+
+              <label class="p-3 rounded border d-flex align-items-center gap-3 cursor-pointer" style="cursor:pointer; border-color:var(--border) !important; transition: border-color .15s;">
+                <input type="radio" name="payMethod" value="intercambio" class="form-check-input mt-0" style="width:18px; height:18px;" />
+                <div>
+                  <div class="fw-semibold"><i class="bi bi-arrow-left-right me-2"></i>Intercambio de conocimientos</div>
+                  <div class="text-muted" style="font-size:.82rem;">Sin costo monetario. Coordinás con el tutor qué materia ofrecés a cambio.</div>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="p-3 rounded mb-4 d-flex justify-content-between align-items-center" style="background:var(--navy-light);">
+            <span class="text-muted">Total a pagar:</span>
+            <span class="price-big" id="finalPrice">$800</span>
+          </div>
+
+          <div class="d-flex gap-3">
+            <button id="backBtn3" class="btn-navy-outline flex-shrink-0" style="background:transparent;">
+              <i class="bi bi-arrow-left me-1"></i> Volver
+            </button>
+            <button id="confirmBtn" class="btn-navy flex-grow-1">
+              <i class="bi bi-lock-fill me-1"></i> Confirmar y pagar
+            </button>
+          </div>
+
+          <p class="text-center text-muted mt-3 mb-0" style="font-size:.78rem;">
+            <i class="bi bi-shield-check me-1"></i>
+            Pagos procesados de forma segura. No almacenamos datos de tarjeta.
+          </p>
+        </section>
+
+        <!-- confirmacion -->
+        <section id="successSection" class="card-section text-center" style="display:none;" aria-labelledby="successTitle" role="alert" aria-live="polite">
+          <div class="success-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></div>
+          <h2 class="fs-4 fw-bold text-navy mb-2" id="successTitle">¡Reserva confirmada!</h2>
+          <p class="text-muted mb-4" style="font-size:.95rem;">
+            Tu sesión con <strong>Lucía Ramírez</strong> fue reservada con éxito.
+            Te enviamos la confirmación a tu email y recibirás un recordatorio 24 horas antes.
+          </p>
+
+          <div class="p-3 rounded mb-4 text-start" style="background:var(--navy-light);">
+            <h3 class="fs-6 fw-bold text-navy mb-2">Detalles de la sesión</h3>
+            <p class="mb-1 text-muted" style="font-size:.875rem;"><i class="bi bi-person me-2"></i><strong>Tutor:</strong> Lucía Ramírez</p>
+            <p class="mb-1 text-muted" style="font-size:.875rem;"><i class="bi bi-calendar me-2"></i><strong>Fecha:</strong> Sábado 5 de julio, 2026</p>
+            <p class="mb-1 text-muted" style="font-size:.875rem;"><i class="bi bi-clock me-2"></i><strong>Horario:</strong> 20:00 hs</p>
+            <p class="mb-0 text-muted" style="font-size:.875rem;"><i class="bi bi-laptop me-2"></i><strong>Modalidad:</strong> Online</p>
+          </div>
+
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="panel-estudiante.html" class="btn-navy text-decoration-none">
+              <i class="bi bi-grid me-2"></i>Ver mi panel
+            </a>
+            <a href="buscar.html" class="btn-navy-outline text-decoration-none" style="background:transparent;">
+              <i class="bi bi-search me-2"></i>Buscar más tutores
+            </a>
+          </div>
+        </section>
+
+      </div><!-- /booking-container -->
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

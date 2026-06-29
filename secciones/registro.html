@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Creá tu cuenta en TutorRed y empezá a conectarte con tutores universitarios hoy." />
+  <title>Registrarse — TutorRed</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR MÍNIMA -->
+  <header>
+    <nav class="navbar navbar-tutorred" aria-label="Navegación de registro">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand-tutorred" href="../index.html">Tutor<span class="brand-accent">Red</span></a>
+        <p class="mb-0 text-muted" style="font-size:.875rem;">
+          ¿Ya tenés cuenta? <a href="#" class="text-navy fw-semibold">Iniciá sesión</a>
+        </p>
+      </div>
+    </nav>
+  </header>
+
+  <main class="register-page">
+    <div class="container">
+      <div class="register-card" role="main">
+
+        <!-- LOGO + TÍTULO -->
+        <div class="text-center mb-4">
+          <a href="../index.html" class="navbar-brand-tutorred fs-3 d-block mb-2">
+            Tutor<span class="brand-accent">Red</span>
+          </a>
+          <h1 class="fs-4 fw-bold text-navy mb-1">Crear cuenta gratis</h1>
+          <p class="text-muted" style="font-size:.9rem;">
+            Accedé a +500 tutores verificados o empezá a tutorear hoy.
+          </p>
+        </div>
+
+        <!-- TOGGLE ROL -->
+        <div class="role-toggle mb-4" role="group" aria-label="Seleccionar rol">
+          <button id="roleStudent" class="role-btn active" type="button" aria-pressed="true">
+            Soy estudiante
+          </button>
+          <button id="roleTutor" class="role-btn" type="button" aria-pressed="false">
+            Soy tutor
+          </button>
+        </div>
+        <input type="hidden" id="roleValue" value="estudiante" />
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <form id="registrationForm" novalidate aria-label="Formulario de registro">
+
+          <div class="row g-3">
+            <!-- Nombre -->
+            <div class="col-sm-6">
+              <label for="nombre" class="form-label">Nombre <span aria-hidden="true" class="text-danger">*</span></label>
+              <input type="text" id="nombre" name="nombre" class="form-control"
+                     placeholder="Tu nombre" autocomplete="given-name"
+                     aria-required="true" aria-describedby="nombreFeedback" />
+              <div id="nombreFeedback" class="invalid-feedback">El nombre debe tener al menos 2 caracteres.</div>
+            </div>
+
+            <!-- Apellido -->
+            <div class="col-sm-6">
+              <label for="apellido" class="form-label">Apellido <span aria-hidden="true" class="text-danger">*</span></label>
+              <input type="text" id="apellido" name="apellido" class="form-control"
+                     placeholder="Tu apellido" autocomplete="family-name"
+                     aria-required="true" aria-describedby="apellidoFeedback" />
+              <div id="apellidoFeedback" class="invalid-feedback">El apellido debe tener al menos 2 caracteres.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-12">
+              <label for="email" class="form-label">Email universitario <span aria-hidden="true" class="text-danger">*</span></label>
+              <input type="email" id="email" name="email" class="form-control"
+                     placeholder="tucuenta@uade.edu.ar" autocomplete="email"
+                     aria-required="true" aria-describedby="emailFeedback" />
+              <div id="emailFeedback" class="invalid-feedback">Ingresá un email válido.</div>
+            </div>
+
+            <!-- Carrera -->
+            <div class="col-sm-6">
+              <label for="carrera" class="form-label">Carrera <span aria-hidden="true" class="text-danger">*</span></label>
+              <select id="carrera" name="carrera" class="form-select"
+                      aria-required="true" aria-describedby="carreraFeedback">
+                <option value="">Seleccioná tu carrera</option>
+                <optgroup label="Ingeniería">
+                  <option value="sis">Ing. en Sistemas de Información</option>
+                  <option value="ind">Ing. Industrial</option>
+                  <option value="civ">Ing. Civil</option>
+                  <option value="mec">Ing. Mecánica</option>
+                  <option value="elec">Ing. Electrónica</option>
+                  <option value="qui">Ing. Química</option>
+                </optgroup>
+                <optgroup label="Ciencias Exactas">
+                  <option value="mat">Licenciatura en Matemática</option>
+                  <option value="fis">Licenciatura en Física</option>
+                </optgroup>
+                <optgroup label="Otras">
+                  <option value="adm">Administración de Empresas</option>
+                  <option value="eco">Economía</option>
+                  <option value="der">Derecho</option>
+                </optgroup>
+              </select>
+              <div id="carreraFeedback" class="invalid-feedback">Seleccioná tu carrera.</div>
+            </div>
+
+            <!-- Universidad -->
+            <div class="col-sm-6">
+              <label for="universidad" class="form-label">Universidad <span aria-hidden="true" class="text-danger">*</span></label>
+              <input type="text" id="universidad" name="universidad" class="form-control"
+                     placeholder="ej: UADE"
+                     aria-required="true" aria-describedby="universidadFeedback" />
+              <div id="universidadFeedback" class="invalid-feedback">Ingresá el nombre de tu universidad.</div>
+            </div>
+
+            <!-- Campos extra para tutores -->
+            <div id="tutorFields" style="display:none;" class="col-12">
+              <div class="p-3 rounded mb-1" style="background:var(--amber-light); border:1px solid rgba(196,125,0,.2);">
+                <h3 class="fs-6 fw-bold text-amber mb-2"><i class="bi bi-info-circle me-2"></i>Información adicional para tutores</h3>
+                <p class="text-muted mb-3" style="font-size:.85rem;">
+                  Como tutor, tu perfil será verificado con tu credencial universitaria antes de activarse.
+                </p>
+                <div class="mb-3">
+                  <label for="materias" class="form-label">Materias que podés tutorear</label>
+                  <input type="text" id="materias" name="materias" class="form-control"
+                         placeholder="ej: Algoritmos, Cálculo I, Física II" />
+                  <div class="form-text">Separá las materias con comas.</div>
+                </div>
+                <div class="mb-0">
+                  <label for="legajo" class="form-label">Legajo universitario</label>
+                  <input type="text" id="legajo" name="legajo" class="form-control"
+                         placeholder="Tu número de legajo" />
+                  <div class="form-text">Se usará para la verificación institucional.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="col-sm-6">
+              <label for="password" class="form-label">Contraseña <span aria-hidden="true" class="text-danger">*</span></label>
+              <div class="position-relative">
+                <input type="password" id="password" name="password" class="form-control pe-5"
+                       placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+                       aria-required="true" aria-describedby="passwordFeedback" />
+                <button type="button"
+                        class="btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent"
+                        onclick="togglePass('password', this)" aria-label="Mostrar/ocultar contraseña" style="z-index:5;">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div id="passwordFeedback" class="invalid-feedback">La contraseña debe tener al menos 8 caracteres.</div>
+            </div>
+
+            <!-- Confirmar contraseña -->
+            <div class="col-sm-6">
+              <label for="confirmPassword" class="form-label">Repetir contraseña <span aria-hidden="true" class="text-danger">*</span></label>
+              <div class="position-relative">
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control pe-5"
+                       placeholder="Repetí tu contraseña" autocomplete="new-password"
+                       aria-required="true" aria-describedby="confirmPasswordFeedback" />
+                <button type="button"
+                        class="btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent"
+                        onclick="togglePass('confirmPassword', this)" aria-label="Mostrar/ocultar contraseña" style="z-index:5;">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div id="confirmPasswordFeedback" class="invalid-feedback">Las contraseñas no coinciden.</div>
+            </div>
+
+            <!-- Términos -->
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="terminos" name="terminos"
+                       aria-required="true" aria-describedby="terminosFeedback" />
+                <label class="form-check-label" for="terminos" style="font-size:.875rem;">
+                  Acepto los <a href="#" class="text-navy fw-semibold">Términos y condiciones</a> y la
+                  <a href="#" class="text-navy fw-semibold">Política de privacidad</a>
+                  <span aria-hidden="true" class="text-danger ms-1">*</span>
+                </label>
+                <div id="terminosFeedback" class="invalid-feedback">Debés aceptar los términos y condiciones.</div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="col-12 mt-1">
+              <button type="submit" class="btn-navy w-100" aria-label="Crear cuenta en TutorRed">
+                <i class="bi bi-person-plus me-2" aria-hidden="true"></i>Crear mi cuenta gratis
+              </button>
+            </div>
+
+            <div class="col-12">
+              <div class="d-flex align-items-center gap-2 my-1">
+                <hr class="flex-grow-1" style="border-color:var(--border);" />
+                <span class="text-muted" style="font-size:.8rem;">o registrarse con</span>
+                <hr class="flex-grow-1" style="border-color:var(--border);" />
+              </div>
+              <button type="button" class="btn w-100 d-flex align-items-center justify-content-center gap-2"
+                      style="border:1.5px solid var(--border); border-radius:8px; padding:.6rem; min-height:44px; background:white;"
+                      aria-label="Registrarse con cuenta de Google">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Continuar con Google
+              </button>
+            </div>
+          </div>
+        </form><!-- /form -->
+
+        <!-- MENSAJE DE ÉXITO (oculto hasta envío) -->
+        <div id="registerSuccess" style="display:none;" role="alert" aria-live="polite" class="text-center">
+          <div class="success-icon" aria-hidden="true" style="margin-top:1rem;"><i class="bi bi-check-lg"></i></div>
+          <h2 class="fs-4 fw-bold text-navy mb-2">¡Cuenta creada con éxito!</h2>
+          <p class="text-muted mb-4" style="font-size:.95rem;">
+            Te enviamos un email de confirmación. Revisá tu bandeja de entrada para activar tu cuenta.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="../index.html" class="btn-navy text-decoration-none">
+              <i class="bi bi-house me-2"></i>Ir al inicio
+            </a>
+            <a href="buscar.html" class="btn-navy-outline text-decoration-none" style="background:transparent;">
+              <i class="bi bi-search me-2"></i>Buscar tutores
+            </a>
+          </div>
+        </div>
+
+        <!-- Link iniciar sesión -->
+        <p class="text-center text-muted mt-4 mb-0" style="font-size:.875rem;">
+          ¿Ya tenés cuenta? <a href="#" class="text-navy fw-semibold">Iniciá sesión</a>
+        </p>
+
+      </div><!-- /register-card -->
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script>
+    function togglePass(id, btn) {
+      var input = document.getElementById(id);
+      var icono = $(btn).find('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icono.removeClass('bi-eye').addClass('bi-eye-slash');
+      } else {
+        input.type = 'password';
+        icono.removeClass('bi-eye-slash').addClass('bi-eye');
+      }
+    }
+  </script>
+</body>
+</html>
